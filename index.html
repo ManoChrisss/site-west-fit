@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="pt-BR">
+        <!-- Desktop hero image (replace with your desktop photo) -->
+        <img
+          class="hero__media hero__media--desktop"
+          src="assets/images/frente (1).jpeg"
+          alt="Interior da academia West Fit"
+        />
+
+        <!-- Mobile hero image (replace with your mobile photo) -->
+        <img
+          class="hero__media hero__media--mobile"
+          src="assets/images/frente (1).jpeg"
+          alt="Interior da academia West Fit (mobile)"
+        />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/images/frente (1).jpeg" />
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ===========================
+         INTRO OVERLAY (fade ~1.5s)
+    ============================ -->
+    <div class="intro" id="intro" aria-hidden="true">
+      <div class="intro__logo">
+        <img src="assets/images/westfit.png" alt="West Fit logo" class="logo logo--intro" />
+      </div>
+    </div>
+
+    <!-- ===========================
+         NAVBAR
+    ============================ -->
+    <header class="nav" id="nav">
+      <div class="container nav__inner">
+        <a href="#top" class="nav__brand">WESTFIT</a>
+
+        <button
+          class="nav__toggle"
+          id="navToggle"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav__links" id="navLinks">
+          <a href="#sobre">Sobre</a>
+          <a href="#diferenciais">Diferenciais</a>
+          <a href="#profissionais">Equipe</a>
+          <a href="#equipamentos">Equipamentos</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ===========================
+           HERO
+      ============================ -->
+      <section class="hero">
+        <!-- Vídeo no desktop, imagem no mobile (via <picture> de fallback) -->
+        <video
+          class="hero__media hero__media--desktop"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="assets/images/frente (1).jpeg"
+        >
+          <!-- Substitua por assets/videos/hero.mp4 quando tiver o vídeo real -->
+          <source src="assets/videos/hero.mp4" type="video/mp4" />
+        </video>
+        <img
+          class="hero__media hero__media--mobile"
+          src="assets/images/frente (1).jpeg"
+          alt="Interior da academia West Fit"
+        />
+        <div class="hero__overlay"></div>
+
+        <div class="container hero__content">
+          <p class="eyebrow">West Fit · Resende — RJ</p>
+          <h1 class="hero__title">
+            Estrutura.<br />Resultado.<br />Evolução.
+          </h1>
+          <p class="hero__subtitle">
+            Ambiente amplo, equipamentos de qualidade e profissionais preparados
+            para acompanhar a sua evolução.
+          </p>
+          <div class="hero__actions">
+            <a href="#contato" class="btn btn--primary">Começar agora</a>
+            <a
+              href="https://wa.me/5524999231872"
+              target="_blank"
+              rel="noopener"
+              class="btn btn--ghost"
+              >Falar no WhatsApp</a
+            >
+          </div>
+        </div>
+
+        <div class="hero__scroll" aria-hidden="true">
+          <span></span>
+        </div>
+      </section>
+
+      <!-- ===========================
+           SOBRE
+      ============================ -->
+      <section class="section" id="sobre">
+        <div class="container grid-2 reveal">
+          <div>
+            <p class="eyebrow">Sobre</p>
+            <h2 class="h2">
+              Um espaço pensado para o&nbsp;seu treino.
+            </h2>
+            <p class="lead">
+              Ambiente amplo, equipamentos de qualidade e profissionais
+              preparados para acompanhar a sua evolução.
+            </p>
+            <p class="muted">
+              Na West Fit acreditamos que estrutura e atendimento andam juntos.
+              Por isso oferecemos uma academia organizada, com áreas bem
+              definidas para musculação, cardio e funcional — tudo em um
+              ambiente agradável e profissional.
+            </p>
+          </div>
+          <div class="img-frame">
+            <img
+              src="assets/images/espacox.jpeg"
+              alt="Vista ampla da academia"
+              loading="lazy"
+              width="1280"
+              height="1024"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================
+           DIFERENCIAIS
+      ============================ -->
+      <section class="section section--alt" id="diferenciais">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="eyebrow">Diferenciais</p>
+            <h2 class="h2">O que faz da West Fit a sua escolha.</h2>
+          </div>
+
+          <div class="cards reveal">
+            <article class="card">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10h2v4H3zM19 10h2v4h-2zM7 7h2v10H7zM15 7h2v10h-2zM10 11h4v2h-4z" />
+              </svg>
+              <h3>Musculação</h3>
+              <p>Área completa com equipamentos profissionais para todos os níveis.</p>
+            </article>
+
+            <article class="card">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" />
+              </svg>
+              <h3>Cardio</h3>
+              <p>Esteiras, bikes e elípticos modernos em ambiente arejado.</p>
+            </article>
+
+            <article class="card">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 10c4 0 8 2 8 6v2H4v-2c0-4 4-6 8-6z"
+                />
+              </svg>
+              <h3>Funcional</h3>
+              <p>Treinos dinâmicos com kettlebells, cordas e mobilidade.</p>
+            </article>
+
+            <article class="card">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2 3 6v6c0 5 4 9 9 10 5-1 9-5 9-10V6l-9-4zm-1 14-4-4 1.4-1.4L11 13.2l5.6-5.6L18 9l-7 7z"
+                />
+              </svg>
+              <h3>Profissionais qualificados</h3>
+              <p>Equipe técnica preparada para orientar e acompanhar.</p>
+            </article>
+
+            <article class="card">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+              </svg>
+              <h3>Ambiente amplo</h3>
+              <p>Espaço bem dimensionado para um treino confortável.</p>
+            </article>
+
+            <article class="card">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 6h16v2H4zM4 11h16v2H4zM4 16h10v2H4z"
+                />
+              </svg>
+              <h3>Variedade de equipamentos</h3>
+              <p>Aparelhos para grupos musculares específicos e exercícios livres.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================
+           PROFISSIONAIS
+      ============================ -->
+      <section class="section" id="profissionais">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="eyebrow">Equipe</p>
+            <h2 class="h2">Profissionais para acompanhar você.</h2>
+          </div>
+
+          <div class="team reveal">
+            <article class="team__card">
+              <div class="team__photo">
+                <img src="assets/images/rafael.jpeg" alt="Profissional 1" loading="lazy" />
+              </div>
+              <div class="team__body">
+                <h3>Rafael Ribeiro</h3>
+                <p>Professor / Personal Trainer</p>
+                <a
+                  href="https://www.instagram.com/rafaelribeiro.runner/"
+                  target="_blank"
+                  rel="noopener"
+                  class="team__link"
+                  aria-label="Instagram — Rafael Ribeiro"
+                >
+                  <svg class="icon icon--instagram" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor"/>
+                  </svg>
+                  <span class="visually-hidden">Instagram: rafaelribeiro.runner</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="team__card">
+              <div class="team__photo">
+                <img src="assets/images/pat.jpeg" alt="Profissional 2" loading="lazy" />
+              </div>
+              <div class="team__body">
+                <h3>Patricia Almeida</h3>
+                <p>Staff / Estagiária</p>
+                <a
+                  href="https://www.instagram.com/patriciaalmeida3783/"
+                  target="_blank"
+                  rel="noopener"
+                  class="team__link"
+                  aria-label="Instagram — Patricia Almeida"
+                >
+                  <svg class="icon icon--instagram" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor"/>
+                  </svg>
+                  <span class="visually-hidden">Instagram: patriciaalmeida3783</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="team__card">
+              <div class="team__photo">
+                <img src="assets/images/poliana.jpeg" alt="Profissional 4" loading="lazy" />
+              </div>
+              <div class="team__body">
+                <h3>Poliana Siqueira</h3>
+                <p>Professora / Personal Trainer</p>
+                <a
+                  href="https://www.instagram.com/polisiqueirapersonal/"
+                  target="_blank"
+                  rel="noopener"
+                  class="team__link"
+                  aria-label="Instagram — Poliana Siqueira"
+                >
+                  <svg class="icon icon--instagram" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor"/>
+                  </svg>
+                  <span class="visually-hidden">Instagram: polisiqueirapersonal</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="team__card">
+              <div class="team__photo">
+                <img src="assets/images/luiz.jpeg" alt="Profissional 4" loading="lazy" />
+              </div>
+              <div class="team__body">
+                <h3>Luiz Fernando</h3>
+                <p>Professora / Personal Trainer</p>
+                <a
+                  href="https://www.instagram.com/luiz_fernando.personal/"
+                  target="_blank"
+                  rel="noopener"
+                  class="team__link"
+                  aria-label="Instagram — Luiz Fernando"
+                >
+                  <svg class="icon icon--instagram" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor"/>
+                  </svg>
+                  <span class="visually-hidden">Instagram: luiz_fernando.personal</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="team__card">
+              <div class="team__photo">
+                <img src="assets/images/julio.webp" alt="Profissional 3" loading="lazy" />
+              </div>
+              <div class="team__body">
+                <h3>Julio Balestrin</h3>
+                <p>Bodybuilder / Personal Trainer</p>
+                <!-- Mesmo sem Instagram, mantém altura igual aos outros -->
+                <span class="team__link team__link--empty" aria-hidden="true"></span>
+              </div>
+            </article>
+
+            <article class="team__card">
+              <div class="team__photo">
+                <img src="assets/images/cariani.webp" alt="Profissional 4" loading="lazy" />
+              </div>
+              <div class="team__body">
+                <h3>Renato Cariani</h3>
+                <p>Bodybuilder / Personal Trainer</p>
+                <a
+                  href="https://www.instagram.com/renato_cariani/"
+                  target="_blank"
+                  rel="noopener"
+                  class="team__link"
+                  aria-label="Instagram — Renato Cariani"
+                >
+                  <svg class="icon icon--instagram" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor"/>
+                  </svg>
+                  <span class="visually-hidden">Instagram: renatocariani</span>
+                </a>
+              </div>
+            </article>
+
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================
+           EQUIPAMENTOS (slider auto)
+      ============================ -->
+      <section class="section section--alt" id="equipamentos">
+        <div class="container grid-2 grid-2--alt reveal">
+          <div class="slider" id="equipSlider">
+            <img src="assets/images/haltery.jpeg" alt="Equipamento 1" class="is-active" loading="lazy" />
+            <img src="assets/images/pulleyx.jpeg" alt="Equipamento 2" loading="lazy" />
+            <img src="assets/images/pelvicax.jpeg" alt="Equipamento 3" loading="lazy" />
+            <img src="assets/images/esteirax.jpeg" alt="Equipamento 4" loading="lazy" />
+          </div>
+          <div>
+            <p class="eyebrow">Equipamentos</p>
+            <h2 class="h2">Estrutura completa para o&nbsp;seu treino.</h2>
+            <p class="lead">
+              Equipamentos de qualidade para treinos completos e eficientes.
+            </p>
+            <p class="muted">
+              Da musculação ao cardio, passando pelo funcional — todos os
+              aparelhos passam por manutenção contínua para garantir segurança
+              e performance.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================
+           GALERIA
+      ============================ -->
+      <section class="section" id="galeria">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="eyebrow">Galeria</p>
+            <h2 class="h2">Conheça nosso espaço.</h2>
+          </div>
+
+          <div class="gallery reveal">
+            <a class="gallery__item gallery__item--tall" data-lightbox href="assets/images/bikey.jpeg">
+              <div class="gallery__photo">
+                <img src="assets/images/bikey.jpeg" alt="Banheiro" loading="lazy" />
+              </div>
+              <div class="gallery__body">
+                <h3>Bicicletas Ergométricas</h3>
+                <p class="muted">Bicicletas modernas com resistência ajustável para treinos cardio eficientes</p>
+              </div>
+            </a>
+
+            <a class="gallery__item" data-lightbox href="assets/images/crossy.jpeg">
+              <div class="gallery__photo">
+                <img src="assets/images/crossy.jpeg" alt="Cross Over" loading="lazy" />
+              </div>
+              <div class="gallery__body">
+                <h3>Cross Over</h3>
+                <p class="muted">Estação multifuncional para exercícios de força e movimentos funcionais</p>
+              </div>
+            </a>
+
+            <a class="gallery__item gallery__item--wide" data-lightbox href="assets/images/academiax.jpeg">
+              <div class="gallery__photo">
+                <img src="assets/images/academiax.jpeg" alt="Vista ampla" loading="lazy" />
+              </div>
+              <div class="gallery__body">
+                <h3>Vista ampla</h3>
+                <p class="muted">Zona de musculação e treino livre, ideal para treinos completos.</p>
+              </div>
+            </a>
+
+            <a class="gallery__item" data-lightbox href="assets/images/elipticox.jpeg">
+              <div class="gallery__photo">
+                <img src="assets/images/elipticox.jpeg" alt="Esteira/Elíptico" loading="lazy" />
+              </div>
+              <div class="gallery__body">
+                <h3>Elíptico</h3>
+                <p class="muted"> Aparelhos elípticos para treinos de baixo impacto e boa queima calórica</p>
+              </div>
+            </a>
+
+            <a class="gallery__item gallery__item--wide" data-lightbox href="assets/images/academiax.jpeg">
+              <div class="gallery__photo">
+                <img src="assets/images/academiax.jpeg" alt="Área principal" loading="lazy" />
+              </div>
+              <div class="gallery__body">
+                <h3>Área principal</h3>
+                <p class="muted">Treino livre e musculação</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================
+           DEPOIMENTOS
+      ============================ -->
+      <section class="section" id="depoimentos">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="eyebrow">Depoimentos</p>
+            <h2 class="h2">O que os nossos alunos dizem?</h2>
+          </div>
+
+          <div class="testimonials reveal">
+            <article class="t-card">
+              <div class="stars" aria-label="5 estrelas">★★★★★</div>
+              <p>
+                "Professores muito atenciosos e ambiente excelente. Sempre
+                prontos para ajudar e tirar dúvidas."
+              </p>
+              <span class="t-card__author">— Aluno West Fit</span>
+            </article>
+            <article class="t-card">
+              <div class="stars">★★★★★</div>
+              <p>
+                "Espaço amplo, organizado e com uma variedade de equipamentos
+                que faz toda a diferença no treino."
+              </p>
+              <span class="t-card__author">— Aluna West Fit</span>
+            </article>
+            <article class="t-card">
+              <div class="stars">★★★★★</div>
+              <p>
+                "Ambiente agradável e profissional. Recomendo para quem busca
+                qualidade e estrutura de verdade."
+              </p>
+              <span class="t-card__author">— Aluno West Fit</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================
+           HORÁRIOS + LOCALIZAÇÃO
+      ============================ -->
+      <section class="section section--alt" id="horarios">
+        <div class="container grid-2 reveal">
+          <div class="info-block">
+            <svg class="info-block__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <p class="eyebrow">Horários</p>
+            <h2 class="h2">Aberto quando você precisa.</h2>
+            <ul class="hours">
+              <li><span>Segunda à sexta</span><strong>06:00 — 22:00</strong></li>
+              <li><span>Sábado</span><strong>08:00 — 13:00</strong></li>
+              <li><span>Domingo</span><strong>Fechado</strong></li>
+              <li><span>Feriados</span><strong>A definir</strong></li>
+            </ul>
+          </div>
+
+          <div class="info-block" id="localizacao">
+            <svg class="info-block__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/>
+            </svg>
+            <p class="eyebrow">Localização</p>
+            <h2 class="h2">Rua Arizio Maciel, 491</h2>
+            <p class="muted">Morada da Montanha — Resende / RJ</p>
+            <div class="map">
+              <iframe
+                src="https://www.google.com/maps?q=Rua+Arizio+Maciel,+491+Resende+RJ&output=embed"
+                width="100%"
+                height="280"
+                style="border:0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Mapa da localização"
+              ></iframe>
+            </div>
+            <a
+              class="btn btn--ghost"
+              href="https://www.google.com/maps/search/?api=1&query=Rua+Arizio+Maciel,+491+Resende+RJ"
+              target="_blank"
+              rel="noopener"
+              >Abrir no Google Maps</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================
+           FORMULÁRIO DE DÚVIDAS
+      ============================ -->
+      <section class="section" id="contato">
+        <div class="container form-wrap reveal">
+          <div class="section__head form-wrap__head">
+            <p class="eyebrow">Contato</p>
+            <h2 class="h2">Tire suas dúvidas.</h2>
+            <p class="muted">
+              Preenche o formulário — ao enviar, abrimos o WhatsApp com a sua
+              mensagem pronta.
+            </p>
+          </div>
+
+          <form class="form" id="contactForm" novalidate>
+            <div class="form__row">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" name="nome" required placeholder="Seu nome" />
+            </div>
+
+            <div class="form__row">
+              <label for="objetivo">Seu objetivo</label>
+              <input
+                type="text"
+                id="objetivo"
+                name="objetivo"
+                placeholder="Ex.: emagrecer, ganhar massa, condicionamento"
+              />
+            </div>
+
+            <div class="form__row">
+              <label for="duvida">Dúvida</label>
+              <select id="duvida" name="duvida" required>
+                <option value="">Selecione um assunto</option>
+                <option>Planos</option>
+                <option>Horários</option>
+                <option>Aula experimental</option>
+                <option>Personal</option>
+                <option>Estrutura</option>
+                <option>Matrícula</option>
+              </select>
+            </div>
+
+            <button class="btn btn--primary form__submit" type="submit">
+              Enviar pelo WhatsApp
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===========================
+         FOOTER
+    ============================ -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>
+          <a href="#top" class="nav__brand footer__brand">WEST<span>FIT</span></a>
+          <p class="muted footer__tag">Estrutura. Resultado. Evolução.</p>
+        </div>
+
+        <div>
+          <h4>Horários</h4>
+          <p>Seg–Sex · 06:00 às 22:00</p>
+          <p>Sábado · 08:00 às 13:00</p>
+          <p>Domingo · Fechado</p>
+          <p>Feriados · A definir</p>
+        </div>
+
+        <div>
+          <h4>Endereço</h4>
+          <p>Rua Arizio Maciel, 491</p>
+          <p>Morada da Montanha — Resende / RJ</p>
+        </div>
+
+        <div>
+          <h4>Contato</h4>
+          <p>
+            <a href="https://wa.me/5524999231872" target="_blank" rel="noopener"
+              >WhatsApp: (24) 99923-1872</a
+            >
+          </p>
+          <p>
+            <a href="https://instagram.com/westfitacademia" target="_blank" rel="noopener"
+              >Instagram: @westfitacademia</a
+            >
+          </p>
+          <p>
+            <a href="trabalhe-conosco.html">Trabalhe conosco</a>
+          </p>
+        </div>
+      </div>
+      <div class="footer__base">
+        <span>© <span id="year"></span> West Fit — Todos os direitos reservados.</span>
+      </div>
+    </footer>
+
+    
+    <script src="script.js"></script>
+  </body>
+</html>
