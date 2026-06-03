@@ -38,6 +38,8 @@ body {
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  /* CRITICAL FIX: Ensure the viewport meta is respected and fonts scale properly */
+  font-size: 16px;
 }
 body {
   font-family: var(--font-body);
@@ -247,27 +249,27 @@ p {
   display: none;
   background: transparent;
   border: 0;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   position: relative;
 }
 .nav__toggle span {
   display: block;
-  width: 22px;
-  height: 1.5px;
+  width: 24px;
+  height: 2px;
   background: var(--fg);
   margin: 5px auto;
   transition: transform var(--t) var(--ease), opacity var(--t) var(--ease);
 }
 .nav__toggle[aria-expanded="true"] span:nth-child(1) {
-  transform: translateY(6.5px) rotate(45deg);
+  transform: translateY(7px) rotate(45deg);
 }
 .nav__toggle[aria-expanded="true"] span:nth-child(2) {
   opacity: 0;
 }
 .nav__toggle[aria-expanded="true"] span:nth-child(3) {
-  transform: translateY(-6.5px) rotate(-45deg);
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 @media (max-width: 900px) {
@@ -371,13 +373,32 @@ p {
 .hero__overlay {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.35) 40%, rgba(10,10,10,.95) 100%);
-  z-index: -1;
+  background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.4) 40%, rgba(0,0,0,.85) 100%);
+  z-index: 0;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  pointer-events: none;
 }
+
+/* Small safe-bottom extension to avoid 1px gap on mobile browsers */
+.hero__overlay::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px; /* extend slightly past the section */
+  height: 8px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.95));
+  pointer-events: none;
+}
+
+.hero { background-color: #000; }
 .hero__content {
   padding: 140px 24px 100px;
   max-width: 880px;
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
 }
 .hero__title {
   font-family: var(--font-display);
@@ -387,11 +408,19 @@ p {
   letter-spacing: -0.03em;
   margin: 0 0 24px;
 }
+.hero__title {
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.45), 0 8px 24px rgba(0,0,0,0.6);
+  -webkit-text-stroke: 0.6px rgba(0,0,0,0.55);
+}
 .hero__subtitle {
   max-width: 540px;
   font-size: 1.05rem;
-  color: var(--fg-dim);
+  color: rgba(255,255,255,0.92);
   margin-bottom: 36px;
+}
+.hero__subtitle {
+  text-shadow: 0 1px 0 rgba(0,0,0,0.45);
 }
 .hero__actions {
   display: flex;
@@ -479,87 +508,6 @@ p {
 }
 @media (max-width: 900px) { .team { grid-template-columns: repeat(2, 1fr); } }
 
-/* Mobile: compact grid with very large photo area (3 per row) */
-@media (max-width: 480px) {
-  .team {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-    padding: 0;
-    margin: 0;
-  }
-
-  .team__card {
-    padding: 0;
-    margin: 0;
-    border-radius: 4px;
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    height: auto;
-  }
-
-  /* Photo uses most of the card (taller than wide to feel larger) */
-  .team__photo {
-    width: 100%;
-    padding-bottom: 140%; /* taller image area to increase perceived size */
-    position: relative;
-    overflow: hidden;
-  }
-
-  .team__photo img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* Compact name/role below the photo */
-  .team__body {
-    padding: 6px 6px 8px;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 4px;
-    align-items: center;
-    text-align: left;
-  }
-
-  .team__body h3 {
-    font-size: 0.68rem;
-    margin: 0;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .team__body p {
-    font-size: 0.56rem;
-    margin: 0;
-    color: var(--muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .team__link {
-    width: 28px;
-    height: 28px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-left: 6px;
-  }
-
-  .team__link svg { width: 16px; height: 16px; }
-
-  .team__link--empty { visibility: hidden; }
-}
-
 .team__card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -600,7 +548,6 @@ p {
   font-size: 0.9rem;
   margin: 0 0 14px;
 }
-/* link com altura fixa para padronizar cards (com/sem Instagram) */
 .team__link {
   margin-top: auto;
   font-size: 0.85rem;
@@ -620,7 +567,6 @@ p {
   visibility: hidden;
 }
 
-/* Ícone do Instagram dentro do link */
 .team__link svg {
   width: 18px;
   height: 18px;
@@ -630,101 +576,6 @@ p {
   display: inline-block;
 }
 
-/* Mobile override placed after general rules to ensure cascade precedence */
-@media (max-width: 480px) {
-  /* reduce container side padding on very small screens so cards can be wider */
-  .container { padding-left: 8px; padding-right: 8px; }
-
-  .team {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    padding: 0;
-    margin: 0;
-  }
-
-  /* make the card taller so name and function fit without truncation */
-  .team__card {
-    padding: 0;
-    margin: 0;
-    border-radius: 4px;
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    min-height: 260px;
-  }
-
-  /* Photo uses most of the card but leave room for two text lines below */
-  .team__photo {
-    width: 100%;
-    padding-bottom: 120%; /* large photo but slightly reduced to allow text space */
-    position: relative;
-    overflow: hidden;
-  }
-
-  .team__photo img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* Name on the first line, role on the second with Instagram icon at right */
-  .team__body {
-    padding: 8px 8px 10px;
-    display: grid;
-    grid-template-columns: 1fr 34px;
-    grid-template-rows: auto auto;
-    gap: 4px;
-    align-items: center;
-    text-align: left;
-  }
-
-  .team__body h3 {
-    grid-column: 1 / -1;
-    grid-row: 1 / 2;
-    font-size: 0.78rem;
-    margin: 0;
-    font-weight: 600;
-    white-space: normal; /* allow wrapping if needed */
-    line-height: 1.1;
-    overflow: visible;
-    text-overflow: clip;
-  }
-
-  .team__body p {
-    grid-column: 1 / 2;
-    grid-row: 2 / 3;
-    font-size: 0.66rem;
-    margin: 0;
-    color: var(--muted);
-    white-space: normal; /* allow wrapping so full text is visible */
-    line-height: 1.1;
-  }
-
-  .team__link {
-    grid-column: 2 / 3;
-    grid-row: 2 / 3;
-    justify-self: end;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-  }
-
-  .team__link svg { width: 16px; height: 16px; }
-
-  .team__link--empty { visibility: hidden; }
-
-  /* ensure full text visibility for long names/roles */
-  .team__card h3, .team__card p { overflow: visible; text-overflow: clip; }
-}
-
-/* Classe utilitária para leitores de tela */
 .visually-hidden {
   position: absolute !important;
   width: 1px;
@@ -782,13 +633,11 @@ p {
 .gallery__item:hover img {
   transform: scale(1.05);
 }
-/* wrapper to ensure image fills grid cell on desktop */
 .gallery__photo {
   height: 100%;
   overflow: hidden;
   background: var(--bg);
 }
-/* by default captions are hidden (desktop grid) */
 .gallery__body { display: none; }
 .gallery__item--tall { grid-row: span 2; }
 .gallery__item--wide { grid-column: span 2; }
@@ -798,86 +647,6 @@ p {
     grid-auto-rows: 180px;
   }
   .gallery__item--wide { grid-column: span 2; }
-}
-
-/* Mobile: transformar galeria em carrossel horizontal (semelhante a .team) */
-@media (max-width: 480px) {
-  /* reduzir espaçamento vertical entre seções no mobile para evitar 'vão' */
-  .section { padding: 60px 0; }
-
-  /* tornar galeria um carrossel de cards, similar a .team (scroll lateral) */
-  .gallery {
-    display: flex;
-    flex-direction: row;
-    gap: 16px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-left: 16px;
-    scroll-snap-type: x mandatory;
-    scroll-padding-left: 16px;
-  }
-
-  /* cada item vira um card vertical (imagem em cima, corpo embaixo) */
-  .gallery__item {
-    flex: 0 0 82%;
-    min-width: 260px;
-    scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    height: clamp(300px, 42vh, 360px); /* altura fixa responsiva para igualdade */
-  }
-
-  /* imagem ocupa ~62% da altura, texto o restante — garante cards iguais */
-  .gallery__photo {
-    height: 62%;
-    overflow: hidden;
-    background: var(--bg);
-  }
-
-  .gallery__photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .gallery__body {
-    display: block;
-    padding: 12px 16px;
-    height: 38%;
-    overflow: hidden;
-  }
-
-  .gallery__body h3 {
-    margin: 0 0 6px;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.05rem;
-    color: var(--fg);
-  }
-
-  .gallery__body p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.95rem;
-    display: -webkit-box;
-    -webkit-line-clamp: 3; /* limita a descrição a 3 linhas */
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  /* neutralize grid-specific classes in mobile */
-  .gallery__item--tall,
-  .gallery__item--wide { grid-column: auto; grid-row: auto; }
-
-  /* barras de rolagem sutis (mobile) */
-  .gallery::-webkit-scrollbar { height: 8px; }
-  .gallery::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 6px; }
 }
 
 /* ---------- CTA ---------- */
@@ -1015,9 +784,6 @@ p {
 @media (max-width: 900px) {
   .footer__inner { grid-template-columns: repeat(2, 1fr); }
 }
-@media (max-width: 480px) {
-  .footer__inner { grid-template-columns: 1fr; }
-}
 .footer p {
   color: var(--muted);
   font-size: 0.9rem;
@@ -1065,6 +831,631 @@ p {
   transform: translateY(0);
 }
 
+/* ==========================================================
+   MOBILE RESPONSIVENESS — Breakpoint ≤ 640px
+   Regras específicas para smartphones.
+   ========================================================== */
+
+@media (max-width: 640px) {
+
+  /* --- Base / Reset mobile --- */
+  html {
+    font-size: 16px; /* garante que 1rem = 16px no mobile */
+  }
+
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  /* --- Seções: espaçamento generoso mas não excessivo --- */
+  .section {
+    padding: 72px 0;
+  }
+
+  .section__head {
+    margin: 0 0 40px;
+  }
+
+  /* --- Tipografia: legível em smartphones --- */
+  .h2,
+  h2 {
+    font-size: 1.75rem;
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  h4 {
+    font-size: 0.9rem;
+  }
+
+  p,
+  .muted {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .lead {
+    font-size: 1.05rem;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+
+  /* --- Navbar --- */
+  .nav__inner {
+    height: 64px;
+    padding: 0 20px;
+  }
+
+  .nav__brand {
+    font-size: 1.25rem;
+    letter-spacing: 0.14em;
+  }
+
+  /* Botão hambúrguer: área de toque generosa */
+  .nav__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-right: -8px; /* compensa o padding visual */
+  }
+
+  .nav__toggle span {
+    width: 26px;
+    height: 2px;
+    margin: 5px auto;
+  }
+
+  /* Menu mobile aberto: links maiores e espaçados */
+  .nav__links {
+    inset: 64px 0 auto 0;
+    padding: 8px 20px 24px;
+  }
+
+  .nav__links a {
+    font-size: 1.1rem;
+    padding: 18px 0;
+    letter-spacing: 0.01em;
+  }
+
+  /* --- Hero --- */
+  .hero__content {
+    padding: 110px 20px 80px;
+  }
+
+  .hero__title {
+    font-size: clamp(2.2rem, 9vw, 3rem);
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+
+  .hero__subtitle {
+    font-size: 1.05rem;
+    line-height: 1.55;
+    margin-bottom: 32px;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 360px;
+  }
+
+  /* --- Botões: grandes e fáceis de tocar --- */
+  .btn {
+    padding: 16px 24px;
+    font-size: 1rem;
+    border-radius: 8px;
+    width: 100%;
+    justify-content: center;
+    min-height: 52px; /* altura mínima acessível */
+    touch-action: manipulation;
+  }
+
+  .btn--ghost {
+    min-height: 52px;
+  }
+
+  /* Botões fora do hero não precisam ser 100% de largura */
+  .info-block .btn,
+  .footer .btn {
+    width: auto;
+  }
+
+  /* --- Seção Sobre: imagem abaixo do texto --- */
+  .grid-2 {
+    gap: 32px;
+  }
+
+  .img-frame img {
+    border-radius: 8px;
+  }
+
+  /* --- Cards (Diferenciais) --- */
+  .cards {
+    grid-template-columns: 1fr;
+    border-radius: 10px;
+  }
+
+  .card {
+    padding: 28px 24px;
+  }
+
+  .card__icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 20px;
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 1rem;
+  }
+
+  /* --- Equipe: carrossel horizontal --- */
+  .team {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0;
+    /* remove grid columns do breakpoint 900px */
+    grid-template-columns: unset;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .team__card {
+    flex: 0 0 78%;
+    min-width: 260px;
+    max-width: 300px;
+    scroll-snap-align: start;
+  }
+
+  .team__photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .team__body {
+    padding: 20px;
+  }
+
+  .team__body h3 {
+    font-size: 1.05rem;
+  }
+
+  .team__body p {
+    font-size: 0.95rem;
+  }
+
+  .team__link svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* scrollbar sutil */
+  .team::-webkit-scrollbar { height: 4px; }
+  .team::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+  }
+
+  /* --- Slider (Equipamentos) --- */
+  .slider {
+    border-radius: 10px;
+    aspect-ratio: 16 / 10;
+  }
+
+  /* --- Galeria: carrossel horizontal --- */
+  .gallery {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .gallery__item {
+    flex: 0 0 78%;
+    min-width: 260px;
+    max-width: 320px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    height: clamp(320px, 50vh, 400px);
+    cursor: default;
+  }
+
+  .gallery__photo {
+    height: 62%;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .gallery__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gallery__body {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 18px;
+    height: 38%;
+    overflow: hidden;
+  }
+
+  .gallery__body h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--fg);
+    margin: 0 0 6px;
+  }
+
+  .gallery__body p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* neutraliza classes de grid desktop */
+  .gallery__item--tall,
+  .gallery__item--wide {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .gallery::-webkit-scrollbar { height: 4px; }
+  .gallery::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+  }
+
+  /* --- Depoimentos --- */
+  .testimonials {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .t-card {
+    padding: 24px 20px;
+    border-radius: 10px;
+  }
+
+  .stars {
+    font-size: 1rem;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+  }
+
+  .t-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .t-card__author {
+    font-size: 0.9rem;
+  }
+
+  /* --- Horários e Localização --- */
+  .info-block__icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 16px;
+  }
+
+  .hours {
+    margin-top: 20px;
+  }
+
+  .hours li {
+    padding: 14px 0;
+    font-size: 1rem;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  .hours li span {
+    flex: 1;
+  }
+
+  .hours strong {
+    white-space: nowrap;
+  }
+
+  .map {
+    margin: 20px 0;
+    border-radius: 10px;
+  }
+
+  /* --- Formulário de Contato --- */
+  .form-wrap {
+    padding: 0;
+  }
+
+  .form-wrap__head {
+    margin-bottom: 32px;
+  }
+
+  .form {
+    gap: 16px;
+  }
+
+  .form__row {
+    gap: 6px;
+  }
+
+  .form label {
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+  }
+
+  .form input,
+  .form select {
+    padding: 16px 16px;
+    font-size: 1rem;
+    border-radius: 8px;
+    min-height: 52px;
+  }
+
+  .form__submit {
+    margin-top: 8px;
+    width: 100%;
+    min-height: 54px;
+    font-size: 1rem;
+    border-radius: 8px;
+  }
+
+  /* --- Footer --- */
+  .footer {
+    padding: 56px 0 0;
+  }
+
+  .footer__inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footer__base {
+    margin-top: 40px;
+    padding: 20px 0;
+    font-size: 0.85rem;
+  }
+
+  .footer p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .footer h4 {
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+
+  .footer a {
+    font-size: 0.95rem;
+  }
+
+  .nav__brand.footer__brand {
+    font-size: 1.2rem;
+  }
+
+  .footer__tag {
+    font-size: 0.9rem;
+    margin-top: 10px;
+  }
+
+  /* --- WhatsApp flutuante: maior e mais acessível --- */
+  .wa-float {
+    width: 62px;
+    height: 62px;
+    bottom: 20px;
+    right: 20px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.5);
+  }
+
+  .wa-float svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* --- Intro overlay --- */
+  .intro__logo {
+    font-size: clamp(1.8rem, 8vw, 2.8rem);
+  }
+
+  .logo--intro {
+    width: clamp(160px, 55vw, 280px);
+  }
+
+}
+
+/* ==========================================================
+   MOBILE RESPONSIVENESS — Breakpoint ≤ 390px
+   Ajustes extra para telas muito pequenas (iPhone SE etc.)
+   ========================================================== */
+
+@media (max-width: 390px) {
+
+  .hero__title {
+    font-size: clamp(1.9rem, 9vw, 2.6rem);
+  }
+
+  .hero__subtitle {
+    font-size: 0.98rem;
+  }
+
+  .h2, h2 {
+    font-size: 1.55rem;
+  }
+
+  .team__card {
+    flex: 0 0 85%;
+  }
+
+  .gallery__item {
+    flex: 0 0 85%;
+  }
+
+  .btn {
+    padding: 15px 20px;
+    font-size: 0.97rem;
+  }
+
+  .card {
+    padding: 24px 20px;
+  }
+
+  .t-card {
+    padding: 20px 18px;
+  }
+
+  #contato {
+    margin: 10px;
+  }
+
+}
+
+/* ==========================================================
+   MOBILE OVERRIDE — Forçar layout da seção Equipe em 3 colunas
+   e alinhamento à esquerda em telas pequenas (iPhone, etc.).
+   Este bloco vem por último para garantir que sobrescreva regras
+   anteriores que transformavam a lista em carrossel.
+   ========================================================== */
+
+@media (max-width: 480px) {
+
+  /* Força grid de 3 colunas para a seção de equipe */
+  .team {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+    padding: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    overflow-x: visible !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Cada card ocupa a célula do grid (sem comportamento flex/carrossel) */
+  .team__card {
+    flex: none !important;
+    min-width: auto !important;
+    width: auto !important;
+    padding: 2px !important;
+    border-radius: 4px !important;
+    background: var(--surface) !important;
+    border: 1px solid var(--line) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    align-items: stretch !important;
+  }
+
+  /* Foto quadrada preenchendo a largura do card */
+  .team__photo {
+    width: 100% !important;
+    aspect-ratio: 2 / 3 !important;
+    overflow: hidden !important;
+    border-radius: 3px !important;
+    margin: 0 0 2px 0 !important;
+    display: block !important;
+  }
+  .team__photo img { width:100%; height:100%; object-fit:cover; display:block; }
+
+  /* Corpo do card: nome em cima, função à esquerda e ícone à direita */
+  .team__body {
+    padding: 4px 6px 6px 6px !important;
+    display: grid !important;
+    grid-template-columns: 1fr auto !important;
+    grid-template-rows: auto auto !important;
+    gap: 3px !important;
+    align-items: center !important;
+  }
+
+  .team__body h3 {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 / 2 !important;
+    margin: 0 !important;
+    font-size: 0.82rem !important;
+    text-align: left !important;
+    line-height: 1.05 !important;
+    font-weight: 500 !important;
+    color: var(--fg) !important;
+  }
+
+  .team__body p {
+    grid-column: 1 / 2 !important;
+    grid-row: 2 / 3 !important;
+    margin: 0 !important;
+    font-size: 0.68rem !important;
+    color: var(--muted) !important;
+    text-align: left !important;
+    opacity: 0.95 !important;
+  }
+
+  .team__link {
+    grid-column: 2 / 3 !important;
+    grid-row: 2 / 3 !important;
+    justify-self: end !important;
+    align-self: center !important;
+    width: 24px !important;
+    height: 24px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: var(--fg) !important;
+  }
+
+  .team__link svg { width: 16px; height: 16px; }
+  .team__link--empty { visibility: hidden; width: 24px; height: 24px; display: inline-block; }
+
+  #contato {
+    margin: 10px;
+  }
+
+}
+
+/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
